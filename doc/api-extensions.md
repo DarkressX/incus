@@ -3684,3 +3684,8 @@ For block volumes, `usage.total` is the actual size of the snapshot.
 This adds the `X-Incus-copy` HTTP header to instance backup import.
 When set to `true`, the volatile keys (such as `volatile.uuid` and MAC addresses) are reset and the `copy` template trigger is applied, like an instance copy.
 Without it, importing a backup whose `volatile.uuid` is already used by another instance is rejected.
+
+## `cloud_init_dmi_hint`
+
+Adds the `cloud-init.dmi-hint` virtual machine configuration key.
+It sets the SMBIOS system serial to `ds=nocloud` so `cloud-init` enables its NoCloud datasource before the agent has written the seed.
